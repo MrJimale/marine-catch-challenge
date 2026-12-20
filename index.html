@@ -182,6 +182,11 @@ main.panel{padding:15px}
 .stat small{font-size:9px;letter-spacing:1.1px;color:#71858c;font-weight:800}
 .stat b{font-size:23px;line-height:1.2;color:#123847;margin-top:5px;font-variant-numeric:tabular-nums}
 #time{color:#b87913}
+.mission-card{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin:0 0 12px;padding:12px 15px;border:1px solid #b9ded9;border-left:5px solid #07828b;border-radius:13px;background:linear-gradient(110deg,#e9f7f4,#f8fbfa);color:#234957}
+.mission-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#d9efeb;font-size:23px}
+.mission-card small{display:block;color:#69818a;font-size:9px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase}
+.mission-card strong{display:block;margin:3px 0;color:#075f6b;font-size:16px}
+.mission-card p{margin:0;color:#526d77;font-size:11px;line-height:1.4}
 .stage{border:1px solid #a6d0d0;border-radius:16px;overflow:hidden;background:#087b9a;box-shadow:inset 0 0 0 1px #ffffff40}
 canvas{display:block;width:100%;height:auto;aspect-ratio:820/500;touch-action:none}
 .overlay{background:rgba(5,31,43,.62);backdrop-filter:blur(5px);padding:14px}
@@ -258,6 +263,10 @@ button:active{transform:translateY(1px) scale(.985)}
  .player input{min-height:45px;font-size:16px}
  .player span{font-size:10px!important}
  main.panel{padding:9px;border-radius:16px}
+ .mission-card{gap:9px;margin-bottom:9px;padding:10px 11px}
+ .mission-icon{width:36px;height:36px;font-size:20px}
+ .mission-card strong{font-size:14px}
+ .mission-card p{font-size:10px}
  .hud{gap:6px;margin-bottom:8px}
  .stat{padding:8px 9px;border-radius:11px}
  .stat small{font-size:8px;letter-spacing:.7px}
@@ -352,6 +361,10 @@ button:active{transform:translateY(1px) scale(.985)}
    <div class="stat"><small>Time left</small><b><span id="time">70</span>s</b></div>
    <div class="stat"><small>Level</small><b id="level">01</b></div>
   </div>
+  <section class="mission-card" aria-live="polite" aria-label="Assigned fishing mission">
+   <div class="mission-icon" id="missionIcon">🎯</div>
+   <div><small>YOUR ASSIGNED FISHING MISSION</small><strong id="missionTarget">Target species will be assigned</strong><p id="missionInstruction">Catch the target species. Every other fish species caught is recorded as bycatch.</p></div>
+  </section>
   <div class="stage">
    <canvas id="sea" width="820" height="500">Your browser does not support canvas.</canvas>
    <div class="overlay" id="overlay"><div class="modal">
@@ -390,7 +403,7 @@ button:active{transform:translateY(1px) scale(.985)}
   </section>
   <section class="tab-panel" id="tab-rules" hidden>
    <h3>How to play</h3>
-   <div class="fact">On a phone, touch and drag anywhere on the ocean to steer the boat. On a computer, click and drag with your mouse across the ocean to steer. Catch fish by touching the boat. Avoid plastic waste and jellyfish. Your trip lasts 70 seconds.</div>
+   <div class="fact">On a phone, touch and drag anywhere on the ocean to steer the boat. On a computer, click and drag with your mouse. Catch the assigned target species for your trip. Every other fish species caught is counted as bycatch. Avoid plastic waste and jellyfish. Your trip lasts 70 seconds.</div>
   </section>
   <section class="tab-panel" id="tab-science" hidden>
    <h3>Marine science</h3>
@@ -467,8 +480,12 @@ function render(){
  drawBoat();
 }
 function spawn(){
- const r=Math.random();let sp=r<.34?species[0]:r<.57?species[1]:r<.73?species[2]:r<.81?species[3]:r<.91?species[4]:species[5];
- objects.push({x:35+Math.random()*(W-70),y:-30,species:sp,phase:Math.random()*6});
+ // Make the sea busier: target species appear often, alongside other fish and hazards.
+ const r=Math.random();let sp;
+ if(r<.42) sp=targetSpecies;
+ else if(r<.78){const otherFish=species.slice(0,4).filter(item=>item!==targetSpecies);sp=otherFish[Math.floor(Math.random()*otherFish.length)];}
+ else sp=Math.random()<.55?species[4]:species[5];
+ if(objects.length<18)objects.push({x:35+Math.random()*(W-70),y:-30,species:sp,phase:Math.random()*6});
 }
 function assignTrip(){
  const tunaTrip=Math.random()<.5;
@@ -477,7 +494,10 @@ function assignTrip(){
  effortHours=4+Math.floor(Math.random()*5); // simulated fishing effort: 4–8 hours
  totalKg=targetKg=bycatchKg=0;targetCount=bycatchCount=0;speciesTotals={};
  updateScienceDisplay();
- $('tripBrief').innerHTML='<b>'+tripType+'</b><br>Target species: '+targetSpecies.name+'<br>Simulated fishing effort: '+effortHours+' hours';
+ $('tripBrief').innerHTML='<b>'+tripType+'</b><br><b>Target species: '+targetSpecies.name+'</b><br>Catch '+targetSpecies.name+' as your target catch. All other fish species caught count as bycatch.<br>Simulated fishing effort: '+effortHours+' hours';
+ $('missionIcon').textContent=targetSpecies.emoji;
+ $('missionTarget').textContent='Catch: '+targetSpecies.name;
+ $('missionInstruction').textContent='Target catch = '+targetSpecies.name+'. Every other fish species caught is recorded as bycatch. Plastic and jellyfish are hazards, not catch.';
 }
 function updateScienceDisplay(){
  $('liveTotal').textContent=totalKg.toFixed(2)+' kg';$('liveBycatch').textContent=bycatchKg.toFixed(2)+' kg';
@@ -496,7 +516,7 @@ function update(dt){
  const speed=(1.8+Number($('speed').value)*.8)*dt/16.67;
  if(keys.left)boat.x-=speed;if(keys.right)boat.x+=speed;
  boat.x=Math.max(88,Math.min(W-88,boat.x));
- spawnClock+=dt;if(spawnClock>Math.max(420,1150-level*70)){spawn();spawnClock=0}
+ spawnClock+=dt;if(spawnClock>Math.max(280,430-level*18)){spawn();spawnClock=0}
  for(let i=objects.length-1;i>=0;i--){
   const o=objects[i];const fishFallSpeed=(0.55+Number($('fishSpeed').value)*0.48)+level*.08;
   o.y+=fishFallSpeed*dt/16.67;o.phase+=.04;
@@ -542,7 +562,7 @@ function finish(){
 function reset(){
  cancelAnimationFrame(raf);clearInterval(timer);boat={x:W/2,y:345};objects=[];particles=[];score=0;timeLeft=70;level=1;state='ready';spawnClock=0;elapsed=0;keys.left=false;keys.right=false;assignTrip();
  $('score').textContent='000';$('time').textContent='70';$('level').textContent='01';$('proof').style.display='none';$('finalReport').hidden=true;$('startBtn').textContent='▶ Start fishing';$('pauseBtn').textContent='Ⅱ Pause';
- setStateMessage('Ready to set sail?','Your fishing trip has been randomly assigned. Catch your target species and record other fish as bycatch. Your scientific catch report will appear at the end.');
+ setStateMessage('Ready to set sail?','Your mission is to catch '+targetSpecies.name+'. Other fish species are recorded as bycatch. Check the mission card above the ocean.');
  $('modalPlay').textContent='START FISHING';$('fact').textContent='Sustainable fisheries depend on responsible harvesting, healthy habitats and reliable catch records.';render();showOverlay();
 }
 function pauseToggle(){
