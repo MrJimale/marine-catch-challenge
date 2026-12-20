@@ -1,202 +1,576 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bluewater Marine Catch | East Africa University</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#062b3b">
+<title>Bluewater | East Africa University</title>
+
 <style>
-:root{--deep:#06283c;--panel:#0d3b52;--line:#34758b;--aqua:#6fe0e7;--gold:#ffd16b}
-*{box-sizing:border-box}body{margin:0;padding:20px;background:radial-gradient(circle at 20% 0,#1b6078,#08283d 55%,#041724);color:#f3fbff;font-family:Arial,sans-serif;min-height:100vh}
-.app{max-width:1050px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:16px}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#74e2e7,#1284a6);display:grid;place-items:center;font-size:27px}
-.kicker{font-size:11px;letter-spacing:2px;color:#9cebf0;font-weight:bold}h1{font-size:clamp(22px,4vw,31px);margin:4px 0}.tag{font-size:12px;color:#bcebf0;border:1px solid #39758b;border-radius:30px;padding:9px 13px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:15px}.panel{background:linear-gradient(155deg,#10425a,#082b40);border:1px solid #34758b;border-radius:18px;padding:14px;box-shadow:0 16px 45px #00101b66}
-.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.player label{font-size:12px;font-weight:bold;color:#bcebf0}.player input{flex:1;min-width:180px;padding:11px 13px;border:1px solid #4a879b;border-radius:9px;background:#06283c;color:#fff;font-size:15px}
-.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.stat{background:#06283c;border:1px solid #24566c;border-radius:11px;padding:9px 12px}.stat small{display:block;color:#9bc5d0;font-size:10px;letter-spacing:1px;text-transform:uppercase}.stat b{font-size:22px;display:block;margin-top:3px}
-.stage{position:relative;border-radius:13px;overflow:hidden;border:2px solid #5bb5c7;background:#087da0}
-canvas{display:block;width:100%;height:auto;aspect-ratio:820/500;touch-action:none}
-.overlay{position:absolute;inset:0;background:#04283ac9;display:grid;place-items:center;padding:16px}.overlay.hide{display:none}
-.modal{width:min(100%,400px);padding:22px;text-align:center;background:#0a344b;border:1px solid #65c9d5;border-radius:17px;box-shadow:0 12px 35px #00131e99}
-.modal .hero{font-size:44px}.modal h2{margin:5px 0 8px;font-size:25px}.modal p{font-size:14px;line-height:1.5;color:#c5e7ed;margin:0 0 15px}
-button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;font-size:14px;cursor:pointer}
-.primary{background:linear-gradient(135deg,#ffe18a,#ffb72f);color:#173448}.secondary{background:#1a526c;border:1px solid #4b8ba0;color:#f3fbff}
-.actions{display:flex;gap:9px;margin-top:11px}.actions button{flex:1}
-.speed{margin-top:14px;background:#082e44;padding:12px;border-radius:11px}.speed label{display:flex;justify-content:space-between;font-size:12px;font-weight:bold}.speed input{width:100%;accent-color:#ffd16b;margin-top:10px}
-.side{display:flex;flex-direction:column;gap:12px}.side h3{font-size:13px;color:#c5f0f1;margin:0 0 10px}.fish{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff16}.fish:last-child{border:0}.fish i{font-style:normal;font-size:24px;width:30px}.fish b{font-size:12px;display:block}.fish small{font-size:11px;color:#9bc5d0}
-.fact{font-size:12px;line-height:1.5;color:#d4edf1;background:#0b4055;border:1px solid #2e7185;border-radius:10px;padding:11px}
-.mobile{display:none;grid-template-columns:repeat(2,70px);justify-content:center;gap:9px;margin-top:12px}.mobile button{font-size:20px;background:#1a526c;color:white}
-.proof{display:none;text-align:left;background:#082c40;border:1px solid #59aebf;border-radius:11px;padding:13px;margin-bottom:13px}.proof strong{font-size:23px;color:var(--gold);display:block;margin:4px 0}
-.credit{text-align:center;color:#8db8c5;font-size:11px;margin:15px 0 0;line-height:1.5}
-@media(max-width:760px){body{padding:10px}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:last-child{grid-column:1/-1}.mobile{display:grid}.tag{display:none}}
-@media(max-width:440px){.side{grid-template-columns:1fr}.side .panel:last-child{grid-column:auto}.panel{padding:10px}.stat{padding:8px}.stat b{font-size:19px}}
+:root {
+  --navy:#062b3b;
+  --ocean:#087d91;
+  --cyan:#56d6d0;
+  --gold:#ffc45e;
+  --white:#f4fbfa;
+  --muted:#9ab8bd;
+  --panel:#0b3c4d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--navy);color:var(--white);
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.app{max-width:1000px;margin:auto;padding:14px}
+header{
+ display:flex;align-items:center;gap:13px;
+ padding:10px 0 18px;
+}
+.logo{
+ width:55px;height:55px;object-fit:contain;
+ background:white;border-radius:13px;padding:3px;
+}
+.brand small{color:var(--cyan);font-weight:bold;letter-spacing:1.5px}
+.brand h1{font-size:23px;margin:4px 0}
+.brand p{font-size:10px;color:var(--muted);margin:0}
+.card{
+ background:var(--panel);border:1px solid #286174;
+ border-radius:17px;padding:14px;margin-bottom:12px;
+}
+.player label{display:block;font-size:11px;font-weight:bold;margin-bottom:7px}
+.player input{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid #477889;background:#062b3b;color:white;
+}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat{
+ background:#062b3b;border:1px solid #28566a;
+ padding:10px;border-radius:12px;
+}
+.stat small{display:block;color:var(--muted);font-size:10px}
+.stat b{display:block;font-size:22px;margin-top:5px}
+.stage{
+ position:relative;overflow:hidden;border-radius:15px;
+ border:2px solid #48aeb7;background:#087d91;
+}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+.overlay{
+ position:absolute;inset:0;background:#041d2dcc;
+ display:grid;place-items:center;padding:15px;
+}
+.overlay.hide{display:none}
+.modal{
+ background:#0c3d50;border:1px solid #4c9aa5;
+ border-radius:17px;padding:23px;text-align:center;
+ width:min(100%,370px);
+}
+.modal h2{margin:8px 0}
+.modal p{font-size:13px;line-height:1.6;color:#c0dce0}
+.btn{
+ border:0;border-radius:11px;padding:13px;
+ font-weight:bold;
+}
+.primary{background:var(--gold);color:#193442}
+.secondary{background:#19576b;color:white;border:1px solid #438294}
+.actions{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-top:10px}
+.actions button{min-width:0;font-size:12px}
+.touch{
+ position:absolute;bottom:12px;left:12px;right:12px;
+ display:flex;justify-content:space-between;pointer-events:none;
+}
+.touch button{
+ pointer-events:auto;width:58px;height:58px;border-radius:50%;
+ color:white;background:#062b3bdc;border:2px solid #a7e7e5;
+ font-size:23px;
+}
+.touch span{
+ align-self:center;background:#062b3ba8;padding:7px 10px;
+ border-radius:20px;font-size:9px;letter-spacing:1px;
+}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:12px}
+.nav button{
+ flex:1;min-width:65px;background:#0a3445;color:#b9d5d9;
+ border:1px solid #285d6e;border-radius:9px;padding:11px 5px;
+ font-size:11px;
+}
+.nav button.active{background:var(--cyan);color:#062b3b}
+.info{
+ display:none;margin-top:9px;padding:14px;
+ background:#0b3c4d;border:1px solid #286174;border-radius:13px;
+ font-size:13px;line-height:1.7;
+}
+.info.show{display:block}
+.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.metric{
+ padding:11px;background:#062b3b;border-radius:10px;
+}
+.metric small{display:block;color:var(--muted);font-size:10px}
+.metric b{display:block;color:var(--gold);font-size:18px;margin-top:5px}
+.proof{
+ display:none;background:#062b3b;padding:13px;
+ border:1px solid #4c9aa5;border-radius:12px;text-align:left;
+ margin-bottom:12px;
+}
+.proof h3{color:var(--cyan)}
+.species{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.species div{background:#062b3b;padding:10px;border-radius:9px}
+footer{text-align:center;color:#89abb2;font-size:10px;padding:18px}
+@media(max-width:500px){
+ .app{padding:9px}
+ .brand h1{font-size:19px}
+ .logo{width:46px;height:46px}
+ .stat{padding:8px}
+ .stat b{font-size:18px}
+ .actions button{padding:12px 4px;font-size:10px}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
-<header class="head">
- <div class="brand"><div class="mark">⚓</div><div><div class="kicker">EAST AFRICA UNIVERSITY</div><h1>Bluewater: Marine Catch</h1></div></div>
- <div class="tag">MARINE SCIENCE STUDENT CHALLENGE</div>
+
+<header>
+ <img class="logo"
+ src="https://scontent.fbsa2-1.fna.fbcdn.net/v/t39.30808-6/392757936_122112339344070918_6486669455736804444_n.jpg?stp=dst-jpg_tt6&cstp=mx225x225&ctp=s225x225"
+ alt="East Africa University"
+ onerror="this.style.display='none'">
+ <div class="brand">
+  <small>EAST AFRICA UNIVERSITY</small>
+  <h1>Bluewater: Marine Catch</h1>
+  <p>FACULTY OF FISHERIES & MARINE SCIENCES</p>
+ </div>
 </header>
-<section class="panel player">
- <label for="playerName">STUDENT NAME</label>
- <input id="playerName" maxlength="40" placeholder="Enter your full name" autocomplete="name">
- <span style="font-size:11px;color:#9bc5d0">Your name appears on your result proof.</span>
+
+<section class="card player">
+ <label for="student">STUDENT FULL NAME</label>
+ <input id="student" placeholder="Enter your full name" maxlength="40">
 </section>
-<div class="layout">
- <main class="panel">
-  <div class="hud">
-   <div class="stat"><small>Catch score</small><b id="score">000</b></div>
-   <div class="stat"><small>Time left</small><b><span id="time">70</span>s</b></div>
-   <div class="stat"><small>Level</small><b id="level">01</b></div>
+
+<main class="card">
+ <div class="hud">
+  <div class="stat"><small>SCORE</small><b id="score">000</b></div>
+  <div class="stat"><small>TIME LEFT</small><b id="time">70s</b></div>
+  <div class="stat"><small>LEVEL</small><b id="level">01</b></div>
+ </div>
+
+ <div class="stage">
+  <canvas id="game" width="800" height="480"></canvas>
+
+  <div class="touch">
+   <button id="left">◀</button>
+   <span>STEER YOUR BOAT</span>
+   <button id="right">▶</button>
   </div>
-  <div class="stage">
-   <canvas id="sea" width="820" height="500">Your browser does not support canvas.</canvas>
-   <div class="overlay" id="overlay"><div class="modal">
-    <div class="hero">🌊 🚤</div><h2 id="modalTitle">Ready to set sail?</h2>
-    <p id="modalText">Enter your name above, then steer your fishing boat to catch fish. Avoid plastic waste and jellyfish. Your final score will be shown as proof.</p>
-    <div class="proof" id="proof"><span style="font-size:10px;letter-spacing:1px;color:#9cebf0;font-weight:bold">EAST AFRICA UNIVERSITY · MARINE SCIENCE</span><b id="proofName" style="display:block;margin-top:7px">Student</b><small>Final catch score</small><strong id="proofScore">000</strong><small id="proofDate"></small><small style="display:block;margin-top:8px;color:#9bc5d0">Take a screenshot of this result and submit it to your lecturer.</small></div>
-    <button class="primary" id="modalPlay">START FISHING</button>
-   </div></div>
+
+  <div class="overlay" id="overlay">
+   <div class="modal">
+    <div style="font-size:40px">🌊 🚤</div>
+    <h2 id="modalTitle">Ready to fish?</h2>
+    <p id="modalText">
+     Enter your name and begin your 70-second fishing trip.
+     Catch fish, avoid marine litter and calculate your fisheries indicators.
+    </p>
+    <div class="proof" id="proof">
+     <h3>FISHERIES TRIP REPORT</h3>
+     <p id="reportName"></p>
+     <p id="reportTrip"></p>
+     <div class="metric-grid">
+      <div class="metric"><small>TOTAL CATCH</small><b id="rTotal">0 kg</b></div>
+      <div class="metric"><small>TUNA CATCH</small><b id="rTuna">0 kg</b></div>
+      <div class="metric"><small>BYCATCH</small><b id="rBycatch">0 kg</b></div>
+      <div class="metric"><small>BYCATCH RATE</small><b id="rRate">0%</b></div>
+      <div class="metric"><small>TOTAL CPUE</small><b id="rCpue">0 kg/h</b></div>
+      <div class="metric"><small>TUNA CPUE</small><b id="rTunaCpue">0 kg/h</b></div>
+     </div>
+     <p id="reportSpecies"></p>
+     <p id="reportDate"></p>
+     <small>Take a screenshot and submit it to your lecturer.</small>
+    </div>
+    <button class="btn primary" id="modalStart">START FISHING</button>
+   </div>
   </div>
-  <div class="actions"><button class="primary" id="startBtn">▶ Start fishing</button><button class="secondary" id="pauseBtn">Ⅱ Pause</button><button class="secondary" id="resetBtn">↻ Restart</button></div>
-  <div class="mobile"><button id="leftBtn">◀ Left</button><button id="rightBtn">Right ▶</button></div>
-  <div class="speed"><label for="speed"><span>BOAT SPEED</span><span id="speedVal" style="color:#ffd16b">5 / 10</span></label><input id="speed" type="range" min="1" max="10" value="5">
-   <label for="fishSpeed" style="display:flex;justify-content:space-between;font-size:12px;font-weight:bold;margin-top:12px"><span>FALLING FISH SPEED</span><span id="fishSpeedVal" style="color:#ffd16b">5 / 10</span></label>
-   <input id="fishSpeed" type="range" min="1" max="10" value="5" style="width:100%;accent-color:#ffd16b;margin-top:10px">
-   <div style="font-size:11px;color:#9bc5d0">Control the falling fish independently from your boat.</div>
+ </div>
+
+ <div class="actions">
+  <button class="btn primary" id="start">▶ START</button>
+  <button class="btn secondary" id="pause">Ⅱ PAUSE</button>
+  <button class="btn secondary" id="reset">↻ RESET</button>
+ </div>
+
+ <nav class="nav">
+  <button data-panel="trip">TRIP</button>
+  <button data-panel="species">SPECIES</button>
+  <button data-panel="rules">RULES</button>
+  <button data-panel="science">SCIENCE</button>
+  <button data-panel="settings">SETTINGS</button>
+ </nav>
+
+ <section class="info" id="trip">
+  <h3>Your fishing trip</h3>
+  <div id="tripInfo">A random fishing trip will be assigned when you start.</div>
+  <p>Total catch: <b id="liveCatch">0 kg</b></p>
+  <p>Bycatch: <b id="liveBycatch">0 kg</b></p>
+ </section>
+
+ <section class="info" id="species">
+  <h3>Species</h3>
+  <div class="species">
+   <div>🐟 Yellowfin tuna</div>
+   <div>🐠 King mackerel</div>
+   <div>🐡 Reef grouper</div>
+   <div>🦞 Lobster</div>
+   <div>🪼 Jellyfish (avoid)</div>
+   <div>🧴 Plastic waste (avoid)</div>
   </div>
- </main>
- <aside class="side">
-  <section class="panel"><h3>🐟 SPECIES & POINTS</h3>
-   <div class="fish"><i>🐟</i><div><b>Yellowfin tuna</b><small>+15 · Pelagic</small></div></div>
-   <div class="fish"><i>🐠</i><div><b>King mackerel</b><small>+10 · Coastal pelagic</small></div></div>
-   <div class="fish"><i>🐡</i><div><b>Reef grouper</b><small>+8 · Reef-associated</small></div></div>
-   <div class="fish"><i>🦞</i><div><b>Lobster</b><small>+12 · Benthic</small></div></div>
-   <div class="fish"><i>🧴</i><div><b>Plastic waste</b><small>−10 · Avoid</small></div></div>
-   <div class="fish"><i>🪼</i><div><b>Jellyfish</b><small>−5 · Avoid</small></div></div>
-  </section>
-  <section class="panel"><h3>🎮 HOW TO PLAY</h3><div class="fact">Use the LEFT and RIGHT arrow keys or A / D to steer. On a phone, hold the direction buttons. Move the boat so the fishing net catches falling species.</div></section>
-  <section class="panel"><h3>🌍 MARINE SCIENCE NOTE</h3><div class="fact" id="fact">Sustainable fisheries depend on responsible harvesting, healthy habitats and reliable catch records. Avoid marine litter.</div></section>
- </aside>
+ </section>
+
+ <section class="info" id="rules">
+  <h3>How to play</h3>
+  Touch the left/right controls or drag your finger across the ocean to steer.
+  On computers, use arrow keys or A and D.
+  Catch fish by touching the boat and avoid hazards.
+  Your fishing trip lasts 70 seconds.
+ </section>
+
+ <section class="info" id="science">
+  <h3>Scientific indicators</h3>
+  <p>CPUE = Total catch mass (kg) ÷ fishing effort (hours).</p>
+  <p>Bycatch rate = Bycatch mass ÷ total catch mass × 100.</p>
+  <p>All weights and effort are simulated for educational purposes.</p>
+ </section>
+
+ <section class="info" id="settings">
+  <h3>Game settings</h3>
+  <label>Boat speed <span id="boatVal">5</span></label>
+  <input type="range" min="1" max="10" value="5" id="boatSpeed">
+  <br><br>
+  <label>Fish falling speed <span id="fishVal">5</span></label>
+  <input type="range" min="1" max="10" value="5" id="fishSpeed">
+ </section>
+</main>
+
+<footer>
+ Developed by the Faculty of Fisheries and Marine Sciences<br>
+ East Africa University · Educational Fisheries Simulation
+</footer>
 </div>
-<footer class="credit">Developed by the Faculty of Fisheries and Marine Sciences, East Africa University.<br>Educational game for marine science learning.</footer>
-</div>
+
 <script>
-(()=>{
-'use strict';
-const $=id=>document.getElementById(id),canvas=$('sea'),ctx=canvas.getContext('2d');
-const W=820,H=500;
-let boat,objects=[],particles=[],score=0,timeLeft=70,level=1,state='ready',last=0,spawnClock=0,elapsed=0,keys={left:false,right:false},raf=0,timer=0,player='';
-const species=[
- {emoji:'🐟',name:'Yellowfin tuna',points:15,fact:'Yellowfin tuna are highly migratory pelagic predators.'},
- {emoji:'🐠',name:'King mackerel',points:10,fact:'King mackerel are fast-swimming coastal pelagic fish.'},
- {emoji:'🐡',name:'Reef grouper',points:8,fact:'Groupers are commonly associated with reefs and rocky habitats.'},
- {emoji:'🦞',name:'Lobster',points:12,fact:'Lobsters are benthic animals living on or near the seabed.'},
- {emoji:'🧴',name:'Plastic waste',points:-10,fact:'Plastic pollution can injure marine wildlife and damage habitats.'},
- {emoji:'🪼',name:'Jellyfish',points:-5,fact:'Jellyfish are gelatinous marine animals, not fish.'}
+(() => {
+"use strict";
+
+const $ = id => document.getElementById(id);
+const canvas = $("game");
+const ctx = canvas.getContext("2d");
+const W = canvas.width, H = canvas.height;
+
+let state = "ready";
+let score = 0, timeLeft = 70, level = 1;
+let boat = {x:W/2,y:380};
+let fish = [];
+let keys = {left:false,right:false};
+let raf = 0, timer = null, last = 0, spawn = 0;
+let player = "";
+let target = null, tripType = "", effort = 0;
+let totalKg = 0, tunaKg = 0, bycatchKg = 0;
+let speciesMass = {};
+
+const species = [
+ {name:"Yellowfin tuna",emoji:"🐟",min:18,max:42,points:15},
+ {name:"King mackerel",emoji:"🐠",min:4,max:12,points:10},
+ {name:"Reef grouper",emoji:"🐡",min:3,max:15,points:8},
+ {name:"Lobster",emoji:"🦞",min:.3,max:1.5,points:12},
+ {name:"Jellyfish",emoji:"🪼",hazard:true,points:-5},
+ {name:"Plastic waste",emoji:"🧴",hazard:true,points:-10}
 ];
-function drawBackground(){
- let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#78dce8');sky.addColorStop(.28,'#28b4cf');sky.addColorStop(1,'#075078');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
- // distant coast
- ctx.fillStyle='#c6c99c';ctx.beginPath();ctx.moveTo(0,105);ctx.quadraticCurveTo(110,55,220,94);ctx.quadraticCurveTo(290,116,360,83);ctx.lineTo(360,126);ctx.lineTo(0,142);ctx.fill();
- // sun
- ctx.fillStyle='#fff0b0';ctx.beginPath();ctx.arc(700,65,25,0,Math.PI*2);ctx.fill();
- // wave lines
- ctx.lineWidth=2;
- for(let row=0;row<10;row++){let y=150+row*34;ctx.strokeStyle='rgba(220,252,255,.22)';ctx.beginPath();for(let x=0;x<=W;x+=10){let yy=y+Math.sin(x*.025+elapsed*.0015+row)*4;x?ctx.lineTo(x,yy):ctx.moveTo(x,yy)}ctx.stroke()}
- // seabed
- ctx.fillStyle='#b89c6d';ctx.beginPath();ctx.moveTo(0,480);ctx.quadraticCurveTo(240,452,450,479);ctx.quadraticCurveTo(650,455,820,480);ctx.lineTo(820,500);ctx.lineTo(0,500);ctx.fill();
-}
-function drawBoat(){
- const x=boat.x,y=boat.y;
- // wake
- ctx.strokeStyle='rgba(225,252,255,.8)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-46,y+22);ctx.quadraticCurveTo(x-75,y+42,x-100,y+50);ctx.moveTo(x+46,y+22);ctx.quadraticCurveTo(x+75,y+42,x+100,y+50);ctx.stroke();
- // hull
- let hull=ctx.createLinearGradient(x,y-10,x,y+40);hull.addColorStop(0,'#e1a15b');hull.addColorStop(.45,'#a85c35');hull.addColorStop(1,'#633626');
- ctx.fillStyle=hull;ctx.beginPath();ctx.moveTo(x-78,y-5);ctx.quadraticCurveTo(x-65,y+32,x-35,y+39);ctx.quadraticCurveTo(x,y+49,x+36,y+38);ctx.quadraticCurveTo(x+67,y+28,x+78,y-5);ctx.quadraticCurveTo(x,y+5,x-78,y-5);ctx.fill();
- ctx.strokeStyle='#f6c27e';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-69,y+8);ctx.quadraticCurveTo(x,y+28,x+69,y+8);ctx.stroke();
- // deck and cabin
- ctx.fillStyle='#f0d6a8';ctx.fillRect(x-49,y-16,98,20);
- ctx.fillStyle='#f8e9c9';ctx.beginPath();ctx.roundRect(x-29,y-48,58,33,5);ctx.fill();
- ctx.fillStyle='#28768a';ctx.beginPath();ctx.roundRect(x-21,y-41,15,13,3);ctx.roundRect(x+6,y-41,15,13,3);ctx.fill();
- ctx.fillStyle='#dca653';ctx.beginPath();ctx.roundRect(x-37,y-54,74,9,4);ctx.fill();
- // mast and colorful flag
- ctx.strokeStyle='#fff3d7';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x+34,y-53);ctx.lineTo(x+34,y-105);ctx.stroke();
- ctx.fillStyle='#ffd166';ctx.beginPath();ctx.moveTo(x+36,y-102);ctx.lineTo(x+69,y-89);ctx.lineTo(x+36,y-76);ctx.fill();
- // fishing net visibly hangs below the boat
- ctx.strokeStyle='#fff1c9';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x,y+42);ctx.lineTo(x,y+60);ctx.stroke();
- ctx.strokeStyle='rgba(255,241,201,.95)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x-30,y+60);ctx.lineTo(x+30,y+60);ctx.lineTo(x+23,y+86);ctx.lineTo(x-23,y+86);ctx.closePath();ctx.stroke();
- for(let dx=-20;dx<=20;dx+=10){ctx.beginPath();ctx.moveTo(x+dx,y+60);ctx.lineTo(x+dx*.75,y+86);ctx.stroke()}
-}
-function render(){
- drawBackground();
- // small bubbles
- for(const o of objects){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(Math.sin(o.phase)*.1);ctx.font='34px "Segoe UI Emoji",Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#00344c66';ctx.shadowBlur=7;ctx.fillText(o.species.emoji,0,0);ctx.restore()}
- for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/28);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
- drawBoat();
-}
-function spawn(){
- const r=Math.random();let sp=r<.34?species[0]:r<.57?species[1]:r<.73?species[2]:r<.81?species[3]:r<.91?species[4]:species[5];
- objects.push({x:35+Math.random()*(W-70),y:-30,species:sp,phase:Math.random()*6});
-}
-function burst(x,y,good){for(let i=0;i<12;i++)particles.push({x,y,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,life:28,size:2+Math.random()*3,color:good?'#ffe08a':'#e6fbff'})}
-function update(dt){
- elapsed+=dt;
- const speed=(1.8+Number($('speed').value)*.8)*dt/16.67;
- if(keys.left)boat.x-=speed;if(keys.right)boat.x+=speed;
- boat.x=Math.max(88,Math.min(W-88,boat.x));
- spawnClock+=dt;if(spawnClock>Math.max(420,1150-level*70)){spawn();spawnClock=0}
- for(let i=objects.length-1;i>=0;i--){
-  const o=objects[i];const fishFallSpeed=(0.55+Number($('fishSpeed').value)*0.48)+level*.08;
-  o.y+=fishFallSpeed*dt/16.67;o.phase+=.04;
-  // Net collision zone below boat
-  // Register the catch as soon as the fish touches the boat hull/deck.
-  if(o.y>boat.y-17&&o.y<boat.y+40&&Math.abs(o.x-boat.x)<73){
-   score=Math.max(0,score+o.species.points);$('score').textContent=String(score).padStart(3,'0');
-   level=1+Math.floor(score/60);$('level').textContent=String(level).padStart(2,'0');
-   $('fact').textContent=o.species.fact;burst(o.x,o.y,o.species.points>0);objects.splice(i,1);
-  }else if(o.y>H+35)objects.splice(i,1);
+
+function draw(){
+ ctx.clearRect(0,0,W,H);
+
+ let g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,"#48b9c8");
+ g.addColorStop(.5,"#087c9b");
+ g.addColorStop(1,"#034663");
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+ // Waves
+ ctx.strokeStyle="rgba(255,255,255,.13)";
+ for(let i=0;i<12;i++){
+  ctx.beginPath();
+  ctx.ellipse((i*91+35)%W,(i*61+40)%H,35,7,0,0,Math.PI*2);
+  ctx.stroke();
  }
- for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.x+=p.vx;p.y+=p.vy;p.life--;if(p.life<=0)particles.splice(i,1)}
+
+ // Boat shadow
+ ctx.fillStyle="#00334488";
+ ctx.beginPath();ctx.ellipse(boat.x,boat.y+17,65,15,0,0,7);
+ ctx.fill();
+
+ // Boat hull
+ ctx.fillStyle="#70452c";
+ ctx.beginPath();
+ ctx.moveTo(boat.x-62,boat.y-9);
+ ctx.lineTo(boat.x+62,boat.y-9);
+ ctx.lineTo(boat.x+42,boat.y+31);
+ ctx.quadraticCurveTo(boat.x,boat.y+48,boat.x-42,boat.y+31);
+ ctx.closePath();ctx.fill();
+
+ ctx.fillStyle="#d7a96c";
+ ctx.fillRect(boat.x-24,boat.y-31,48,23);
+ ctx.fillStyle="#f4e6c4";
+ ctx.fillRect(boat.x-15,boat.y-27,11,10);
+ ctx.fillRect(boat.x+4,boat.y-27,11,10);
+ ctx.fillStyle="#fff";
+ ctx.fillRect(boat.x+23,boat.y-51,3,27);
+ ctx.fillStyle="#ffc45e";
+ ctx.beginPath();ctx.moveTo(boat.x+26,boat.y-50);
+ ctx.lineTo(boat.x+49,boat.y-43);
+ ctx.lineTo(boat.x+26,boat.y-36);ctx.fill();
+
+ // Net
+ ctx.strokeStyle="#d7f1ec";
+ ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(boat.x-25,boat.y+30);
+ ctx.lineTo(boat.x-42,boat.y+55);
+ ctx.lineTo(boat.x+42,boat.y+55);
+ ctx.lineTo(boat.x+25,boat.y+30);ctx.stroke();
+
+ fish.forEach(f=>{
+  ctx.font="32px Arial";
+  ctx.textAlign="center";
+  ctx.fillText(f.item.emoji,f.x,f.y);
+ });
 }
-function loop(ts){if(state!=='playing')return;const dt=Math.min(35,ts-last||16.67);last=ts;update(dt);render();raf=requestAnimationFrame(loop)}
-function setStateMessage(title,text){$('modalTitle').textContent=title;$('modalText').textContent=text}
-function showOverlay(){ $('overlay').classList.remove('hide') }
-function hideOverlay(){ $('overlay').classList.add('hide') }
-function begin(){
- player=$('playerName').value.trim().replace(/\s+/g,' ').slice(0,40);
- if(!player){$('playerName').focus();setStateMessage('Please enter your name','Enter your full name in the Student Name box above before starting. Your name will be printed on your final result.');showOverlay();return}
- if(state==='playing')return;
- if(state==='over')reset();
- state='playing';hideOverlay();$('startBtn').textContent='▶ Fishing...';$('pauseBtn').textContent='Ⅱ Pause';
- last=performance.now();raf=requestAnimationFrame(loop);
+
+function resetTrip(){
+ score=0;timeLeft=70;level=1;
+ totalKg=tunaKg=bycatchKg=0;
+ speciesMass={};fish=[];
+ boat.x=W/2;
+ $("score").textContent="000";
+ $("time").textContent="70s";
+ $("level").textContent="01";
+ $("liveCatch").textContent="0.00 kg";
+ $("liveBycatch").textContent="0.00 kg";
+
+ const targets=[species[0],species[1],species[2]];
+ target=targets[Math.floor(Math.random()*targets.length)];
+ tripType=target.name==="Yellowfin tuna"?"Tuna-targeting trip":"Other-species fishing trip";
+ effort=4+Math.floor(Math.random()*5);
+
+ $("tripInfo").innerHTML=`<b>${tripType}</b><br>Target species: ${target.name}<br>Simulated fishing effort: ${effort} hours`;
 }
-function startClock(){clearInterval(timer);timer=setInterval(()=>{if(state!=='playing')return;timeLeft--;$('time').textContent=timeLeft;if(timeLeft<=0)finish()},1000)}
+
+function updateReport(){
+ const rate=totalKg?bycatchKg/totalKg*100:0;
+ $("reportName").textContent="Student: "+player;
+ $("reportTrip").textContent=tripType+" | Target: "+target.name+" | Effort: "+effort+" hours";
+ $("rTotal").textContent=totalKg.toFixed(2)+" kg";
+ $("rTuna").textContent=tunaKg.toFixed(2)+" kg";
+ $("rBycatch").textContent=bycatchKg.toFixed(2)+" kg";
+ $("rRate").textContent=rate.toFixed(1)+"%";
+ $("rCpue").textContent=(totalKg/effort).toFixed(2)+" kg/h";
+ $("rTunaCpue").textContent=(tunaKg/effort).toFixed(2)+" kg/h";
+ $("reportSpecies").textContent="Species caught: "+Object.entries(speciesMass).map(([n,v])=>n+" "+v.toFixed(2)+" kg").join(" | ");
+ $("reportDate").textContent=new Date().toLocaleString();
+ $("proof").style.display="block";
+}
+
 function finish(){
- state='over';clearInterval(timer);cancelAnimationFrame(raf);render();
- $('proof').style.display='block';$('proofName').textContent=player;$('proofScore').textContent=String(score).padStart(3,'0');$('proofDate').textContent='Completed: '+new Date().toLocaleString();
- setStateMessage('Fishing trip complete!','Great work, '+player+'. Your result is ready. Take a screenshot of this screen and submit it to your lecturer.');
- $('modalPlay').textContent='PLAY AGAIN';showOverlay();$('startBtn').textContent='▶ Play again';
+ if(state!=="playing")return;
+ state="over";
+ clearInterval(timer);
+ cancelAnimationFrame(raf);
+ updateReport();
+ $("modalTitle").textContent="Fishing trip complete!";
+ $("modalText").textContent="Your scientific fisheries report is ready. Take a screenshot for your lecturer.";
+ $("modalStart").textContent="PLAY AGAIN";
+ $("overlay").classList.remove("hide");
+ draw();
 }
-function reset(){
- cancelAnimationFrame(raf);clearInterval(timer);boat={x:W/2,y:345};objects=[];particles=[];score=0;timeLeft=70;level=1;state='ready';spawnClock=0;elapsed=0;keys.left=false;keys.right=false;
- $('score').textContent='000';$('time').textContent='70';$('level').textContent='01';$('proof').style.display='none';$('startBtn').textContent='▶ Start fishing';$('pauseBtn').textContent='Ⅱ Pause';
- setStateMessage('Ready to set sail?','Enter your name above, then steer your fishing boat to catch fish. Avoid plastic waste and jellyfish. Your final score will be shown as proof.');
- $('modalPlay').textContent='START FISHING';$('fact').textContent='Sustainable fisheries depend on responsible harvesting, healthy habitats and reliable catch records.';render();showOverlay();
+
+function startGame(){
+ if(state==="playing")return;
+ player=$("student").value.trim();
+ if(!player){
+  $("student").focus();
+  $("modalTitle").textContent="Enter your name";
+  $("modalText").textContent="Please enter your full name before starting.";
+  $("overlay").classList.remove("hide");
+  return;
+ }
+ if(state==="paused"){
+  state="playing";
+  $("overlay").classList.add("hide");
+  last=0;
+  raf=requestAnimationFrame(loop);
+  timer=setInterval(tick,1000);
+  return;
+ }
+ if(state==="over")resetTrip();
+ if(state==="ready")resetTrip();
+
+ state="playing";
+ $("proof").style.display="none";
+ $("modalStart").textContent="START FISHING";
+ $("overlay").classList.add("hide");
+ last=0;
+ raf=requestAnimationFrame(loop);
+ clearInterval(timer);
+ timer=setInterval(tick,1000);
 }
-function pauseToggle(){
- if(state==='playing'){state='paused';cancelAnimationFrame(raf);clearInterval(timer);$('pauseBtn').textContent='▶ Resume';setStateMessage('Game paused','Your fishing trip is paused. Press Resume when you are ready.');$('modalPlay').textContent='RESUME';showOverlay()}
- else if(state==='paused'){state='ready';hideOverlay();$('pauseBtn').textContent='Ⅱ Pause';state='playing';last=performance.now();raf=requestAnimationFrame(loop);startClock()}
+
+function tick(){
+ if(state!=="playing")return;
+ timeLeft--;
+ $("time").textContent=timeLeft+"s";
+ if(timeLeft<=0)finish();
 }
-function keyHandler(e,on){const k=e.key.toLowerCase();if(['arrowleft','a'].includes(k)){keys.left=on;e.preventDefault()}if(['arrowright','d'].includes(k)){keys.right=on;e.preventDefault()}if(k===' '&&on&&state!=='playing'){e.preventDefault();begin()}}
-document.addEventListener('keydown',e=>keyHandler(e,true));document.addEventListener('keyup',e=>keyHandler(e,false));
-function holdButton(id,dir){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[dir]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[dir]=false))}
-holdButton('leftBtn','left');holdButton('rightBtn','right');
-$('speed').addEventListener('input',()=>$('speedVal').textContent=$('speed').value+' / 10');
-$('fishSpeed').addEventListener('input',()=>$('fishSpeedVal').textContent=$('fishSpeed').value+' / 10');
-$('modalPlay').addEventListener('click',()=>{if(state==='paused'){pauseToggle();return}if(state==='over')reset();begin();if(state==='playing')startClock()});
-$('startBtn').addEventListener('click',()=>{if(state==='paused'){pauseToggle();return}if(state==='over')reset();begin();if(state==='playing')startClock()});
-$('pauseBtn').addEventListener('click',pauseToggle);$('resetBtn').addEventListener('click',reset);
-reset();
+
+function spawnFish(){
+ const item=species[Math.floor(Math.random()*species.length)];
+ fish.push({
+  x:35+Math.random()*(W-70),
+  y:-30,
+  speed:(1+Number($("fishSpeed").value)*.35)+Math.random()*1.1,
+  item
+ });
+}
+
+function catchFish(f){
+ if(f.item.hazard){
+  score=Math.max(0,score+f.item.points);
+ }else{
+  const kg=f.item.min+Math.random()*(f.item.max-f.item.min);
+  totalKg+=kg;
+  speciesMass[f.item.name]=(speciesMass[f.item.name]||0)+kg;
+  if(f.item.name==="Yellowfin tuna")tunaKg+=kg;
+  if(f.item.name!==target.name)bycatchKg+=kg;
+  score+=f.item.points;
+ }
+ $("score").textContent=String(score).padStart(3,"0");
+ level=1+Math.floor(score/60);
+ $("level").textContent=String(level).padStart(2,"0");
+ $("liveCatch").textContent=totalKg.toFixed(2)+" kg";
+ $("liveBycatch").textContent=bycatchKg.toFixed(2)+" kg";
+}
+
+function update(dt){
+ const speed=Number($("boatSpeed").value)*.55;
+ if(keys.left)boat.x-=speed*dt/16.67;
+ if(keys.right)boat.x+=speed*dt/16.67;
+ boat.x=Math.max(70,Math.min(W-70,boat.x));
+
+ spawn+=dt;
+ if(spawn>Math.max(420,1100-level*50)){
+  spawn=0;spawnFish();
+ }
+
+ for(let i=fish.length-1;i>=0;i--){
+  const f=fish[i];
+  f.y+=f.speed*dt/16.67;
+
+  // Fish counted on contact with boat hull.
+  if(f.y>boat.y-45&&f.y<boat.y+30&&Math.abs(f.x-boat.x)<68){
+   catchFish(f);fish.splice(i,1);
+  }else if(f.y>H+30){
+   fish.splice(i,1);
+  }
+ }
+}
+
+function loop(ts){
+ if(state!=="playing")return;
+ const dt=Math.min(40,ts-(last||ts));
+ last=ts;
+ update(dt);
+ draw();
+ raf=requestAnimationFrame(loop);
+}
+
+function pauseGame(){
+ if(state==="playing"){
+  state="paused";
+  clearInterval(timer);
+  cancelAnimationFrame(raf);
+  $("modalTitle").textContent="Fishing paused";
+  $("modalText").textContent="Your trip is paused. Resume when ready.";
+  $("modalStart").textContent="RESUME";
+  $("overlay").classList.remove("hide");
+ }
+}
+
+function resetGame(){
+ clearInterval(timer);
+ cancelAnimationFrame(raf);
+ state="ready";
+ resetTrip();
+ $("proof").style.display="none";
+ $("modalTitle").textContent="Ready to fish?";
+ $("modalText").textContent="Your next fishing trip will last 70 seconds.";
+ $("modalStart").textContent="START FISHING";
+ $("overlay").classList.remove("hide");
+ draw();
+}
+
+$("start").addEventListener("click",startGame);
+$("modalStart").addEventListener("click",startGame);
+$("pause").addEventListener("click",pauseGame);
+$("reset").addEventListener("click",resetGame);
+
+function hold(id,dir){
+ const el=$(id);
+ const down=e=>{e.preventDefault();keys[dir]=true;};
+ const up=e=>{e.preventDefault();keys[dir]=false;};
+ el.addEventListener("pointerdown",down);
+ ["pointerup","pointercancel","pointerleave"].forEach(ev=>el.addEventListener(ev,up));
+}
+hold("left","left");
+hold("right","right");
+
+canvas.addEventListener("pointerdown",e=>{
+ if(state!=="playing")return;
+ steer(e);
+});
+canvas.addEventListener("pointermove",e=>{
+ if(state==="playing"&&e.buttons)steer(e);
+});
+function steer(e){
+ const rect=canvas.getBoundingClientRect();
+ boat.x=Math.max(70,Math.min(W-70,(e.clientX-rect.left)*W/rect.width));
+ draw();
+}
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")keys.left=true;
+ if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")keys.right=true;
+});
+document.addEventListener("keyup",e=>{
+ if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")keys.left=false;
+ if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")keys.right=false;
+});
+
+$("boatSpeed").addEventListener("input",e=>$("boatVal").textContent=e.target.value);
+$("fishSpeed").addEventListener("input",e=>$("fishVal").textContent=e.target.value);
+
+document.querySelectorAll("[data-panel]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const id=btn.dataset.panel;
+  const panel=$(id);
+  const open=panel.classList.contains("show");
+  document.querySelectorAll(".info").forEach(p=>p.classList.remove("show"));
+  document.querySelectorAll("[data-panel]").forEach(b=>b.classList.remove("active"));
+  if(!open){panel.classList.add("show");btn.classList.add("active");}
+ });
+});
+
+resetTrip();
+draw();
+
 })();
 </script>
-</body></html>
+</body>
+</html>
